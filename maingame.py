@@ -80,3 +80,5 @@ def play():
             if st.button("🔄 Play Again"):
                 del st.session_state.random_word
                 st.rerun()
+if __name__ == "__main__":
+    play()
