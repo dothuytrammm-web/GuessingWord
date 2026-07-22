@@ -28,13 +28,13 @@ def change(long, gues, ans):
     return long
 
 def play():
-    st.title("🎮 Welcome to the Guessing Word game!")
+    st.title("Welcome to the Guessing Word game!")
 
     if "game_started" not in st.session_state:
         st.session_state.game_started = False
 
     if not st.session_state.game_started:
-        st.info("Nhấn nút bên dưới để bắt đầu giải mã từ vựng nhé!")
+        st.info("Click the button below to start!")
         
         if st.button("🚀 Start Game"):
             st.session_state.game_started = True
@@ -55,7 +55,7 @@ def play():
 
         if not st.session_state.game_over:
             with st.form("my_form", clear_on_submit=True):
-                user_guess = st.text_input("Enter a letter (or 'q' to quit):").lower()
+                user_guess = st.text_input("Enter only ONE letter (or 'q' to quit):").lower()
                 submitted = st.form_submit_button("Guess")
 
             if submitted and user_guess:
