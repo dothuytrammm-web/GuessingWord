@@ -55,11 +55,11 @@ def play():
 
         if not st.session_state.game_over:
             with st.form("my_form", clear_on_submit=True):
-                user_guess = st.text_input("Enter only ONE letter (or 'q' to quit):").lower()
+                user_guess = st.text_input("Enter only ONE letter (or 'quit' to quit):").lower()
                 submitted = st.form_submit_button("Guess")
 
             if submitted and user_guess:
-                if user_guess == "q":
+                if user_guess == "quit":
                     st.error(f"Game Over. The Answer was: {st.session_state.random_word}")
                     st.session_state.game_over = True
                     st.rerun()
